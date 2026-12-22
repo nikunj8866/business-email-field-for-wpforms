@@ -15,6 +15,12 @@ on:
   release:
     types: [ published ]
 
+# Shares one queue with the other WordPress.org workflow, so their SVN
+# commits never run at the same time and clash.
+concurrency:
+  group: wporg-svn
+  cancel-in-progress: false
+
 permissions:
   contents: write
 

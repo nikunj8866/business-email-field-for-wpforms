@@ -13,6 +13,12 @@ on:
       - readme.txt
       - .wordpress-org/**
 
+# Shares one queue with the other WordPress.org workflow, so their SVN
+# commits never run at the same time and clash.
+concurrency:
+  group: wporg-svn
+  cancel-in-progress: false
+
 jobs:
   assets:
     runs-on: ubuntu-latest
@@ -21,7 +27,22 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: 10up/action-wordpress-plugin-asset-update@stable
+      # When the readme names a version that isn't on WordPress.org yet (a
+      # release commit), skip: the release deploy publishes the readme with
+      # the code, so the listing never points at a missing version.
+      - name: Check that the stable version is on WordPress.org
+        id: stable
+        run: |
+          STABLE=$(grep -m1 -i '^Stable tag:' readme.txt | awk '{print $NF}')
+          if curl -sfI "https://plugins.svn.wordpress.org/business-email-field-for-wpforms/tags/$STABLE/" > /dev/null; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "published=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Stable tag $STABLE is not on WordPress.org yet; the release deploy will publish this readme."
+          fi
+
+      - if: steps.stable.outputs.published == 'true'
+        uses: 10up/action-wordpress-plugin-asset-update@stable
         env:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
