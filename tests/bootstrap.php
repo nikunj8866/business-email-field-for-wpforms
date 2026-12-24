@@ -11,6 +11,7 @@
 
 define( 'ABSPATH', __DIR__ . '/' );
 define( 'BEFWPF_PLUGIN_DIR', dirname( __DIR__ ) . '/' );
+define( 'BEFWPF_PLUGIN_FILE', dirname( __DIR__ ) . '/business-email-field-for-wpforms.php' );
 define( 'BEFWPF_MIN_WPFORMS_VERSION', '1.9.1' );
 
 require_once __DIR__ . '/../vendor/autoload.php';
@@ -98,6 +99,14 @@ function esc_attr( $text ) {
 
 function esc_html( $text ) {
 	return htmlspecialchars( (string) $text, ENT_QUOTES, 'UTF-8' );
+}
+
+function esc_url( $url ) {
+	return $url;
+}
+
+function plugin_basename( $file ) {
+	return basename( dirname( $file ) ) . '/' . basename( $file );
 }
 
 function esc_html__( $text, $domain = 'default' ) {

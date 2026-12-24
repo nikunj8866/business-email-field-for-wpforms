@@ -24,6 +24,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 final class Plugin {
 
 	/**
+	 * Page about Business Email Pro, linked from the Plugins screen.
+	 */
+	const PRO_URL = 'https://nikunj8866.github.io/business-email/';
+
+	/**
 	 * Starts the plugin.
 	 *
 	 * @return void
@@ -75,6 +80,8 @@ final class Plugin {
 	 * @return void
 	 */
 	public static function register() {
+		add_filter( 'plugin_action_links_' . plugin_basename( BEFWPF_PLUGIN_FILE ), array( __CLASS__, 'action_links' ) );
+
 		if ( ! self::is_wpforms_compatible() ) {
 			add_action( 'admin_notices', array( __CLASS__, 'dependency_notice' ) );
 			return;
@@ -87,6 +94,29 @@ final class Plugin {
 
 		// After WPForms' own email checks (priority 10), so its errors come first.
 		add_action( 'wpforms_process_validate_email', array( Validation::class, 'validate' ), 20, 3 );
+	}
+
+	/**
+	 * Adds a "Go Pro" link to the plugin's row on the Plugins screen, unless
+	 * Business Email Pro is already installed.
+	 *
+	 * @param mixed $links Action links.
+	 * @return mixed
+	 */
+	public static function action_links( $links ) {
+		if ( ! is_array( $links ) || defined( 'BEPRO_VERSION' ) ) {
+			return $links;
+		}
+
+		$links[] = sprintf(
+			'<a href="%1$s" target="_blank" rel="noopener noreferrer">%2$s<span class="screen-reader-text"> %3$s</span></a>',
+			esc_url( self::PRO_URL ),
+			esc_html__( 'Go Pro', 'business-email-field-for-wpforms' ),
+			/* translators: Accessibility text. */
+			esc_html__( '(opens in a new tab)', 'business-email-field-for-wpforms' )
+		);
+
+		return $links;
 	}
 
 	/**

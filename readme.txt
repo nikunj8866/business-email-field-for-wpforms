@@ -8,13 +8,13 @@ Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Adds a "Business Email Only" option to the WPForms Email field that rejects free, personal and temporary email addresses.
+Require a business or work email in WPForms. Blocks Gmail, Yahoo, Outlook and 37,000+ free and disposable email domains.
 
 == Description ==
 
-Business Email Field for WPForms adds a **Business Email Only** option to the WPForms Email field. Turn it on, and the field rejects addresses from free, personal and temporary (disposable) email providers such as Gmail, Yahoo, Outlook and Mailinator.
+Business Email Field for WPForms adds a **Business Email Only** option to the WPForms Email field, so visitors must enter a work or company email address. Turn it on, and the field blocks Gmail, Yahoo, Outlook, Mailinator and other free, personal and temporary (disposable) email addresses.
 
-Use it on B2B lead forms, demo requests, quote requests and trial sign-ups where you want a work address.
+Use it on B2B lead forms, demo requests, quote requests and trial sign-ups, where a free email address tells you nothing about the company behind the lead.
 
 It is still the standard WPForms Email field, so notifications, smart tags, confirmation, entries and marketing integrations keep working as before.
 
@@ -27,6 +27,15 @@ It is still the standard WPForms Email field, so notifications, smart tags, conf
 * Works with email confirmation, AJAX submissions and WPForms' own Allowlist / Denylist.
 * Developer hooks to allow or block domains for the whole site, one form or one field.
 * No settings page of its own, no database tables, no front-end CSS or JavaScript and no external requests.
+
+= Business Email Pro =
+
+This plugin is complete and free. [Business Email Pro](https://nikunj8866.github.io/business-email/) is an optional paid add-on that adds:
+
+* Typo suggestions: "Did you mean jo@gmail.com?" for mistyped domains such as gmial.com or acme.con.
+* A real-domain check that rejects domains that can't receive email.
+* Soft mode: accept personal addresses and label each lead "Business email" or "Personal email" in the notification email.
+* Site-wide allow and block lists, and a blocked-domain list that updates every week.
 
 = What it does not do =
 

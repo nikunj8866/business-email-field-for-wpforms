@@ -121,4 +121,34 @@ class Test_Plugin extends TestCase {
 		$this->assertSame( 'Work "only"', $field->calls[4][1]['value'] );
 		$this->assertStringNotContainsString( '<script>', $html );
 	}
+
+	/**
+	 * The "Go Pro" link is registered and added after the existing links.
+	 */
+	public function test_go_pro_link() {
+		Plugin::register();
+		$this->assertArrayHasKey( 'plugin_action_links_' . plugin_basename( BEFWPF_PLUGIN_FILE ), $GLOBALS['befwpf_test_hooks'] );
+
+		$links = Plugin::action_links( array( 'deactivate' => '<a href="#">Deactivate</a>' ) );
+
+		$this->assertCount( 2, $links );
+		$this->assertSame( '<a href="#">Deactivate</a>', $links['deactivate'] );
+		$this->assertSame(
+			'<a href="' . Plugin::PRO_URL . '" target="_blank" rel="noopener noreferrer">Go Pro<span class="screen-reader-text"> (opens in a new tab)</span></a>',
+			$links[0]
+		);
+		$this->assertSame( 'oops', Plugin::action_links( 'oops' ) );
+	}
+
+	/**
+	 * Sites that already have Pro get no link.
+	 *
+	 * @runInSeparateProcess
+	 * @preserveGlobalState disabled
+	 */
+	public function test_no_link_with_pro() {
+		define( 'BEPRO_VERSION', '1.2.0' );
+
+		$this->assertSame( array( 'a' ), Plugin::action_links( array( 'a' ) ) );
+	}
 }

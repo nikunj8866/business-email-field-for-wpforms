@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       Business Email Field for WPForms
- * Description:       Adds a "Business email only" option to the WPForms Email field that rejects personal and temporary email domains.
+ * Description:       Require a business or work email in WPForms. Blocks Gmail, Yahoo, Outlook and other free and disposable email domains.
  * Version:           1.0.0
  * Requires at least: 6.6
  * Requires PHP:      7.4
